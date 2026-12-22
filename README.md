@@ -58,7 +58,6 @@ Programa online de Ciência de Dados e IA do **Matsuo-Iwasawa Lab, da Universida
 <p align="left">
     <img alt="Python" title="Python" width="30" height="30" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" />&nbsp;
     <img alt="C" title="C" width="30" height="30" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" />&nbsp;
-    <img alt="Pandas" title="Pandas" width="30" height="30" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg" />&nbsp;
     <img alt="NumPy" title="NumPy" width="30" height="30" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg" />&nbsp;
     <img alt="Matplotlib" title="Matplotlib" width="30" height="30" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/matplotlib/matplotlib-original.svg" />&nbsp;
     <img alt="scikit-learn" title="scikit-learn" width="30" height="30" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/scikitlearn/scikitlearn-original.svg" />&nbsp;
