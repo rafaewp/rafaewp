@@ -187,7 +187,6 @@ def capa(celular=False):
     img.css.append(
         f"@keyframes anda{{0%{{stroke-dashoffset:1;opacity:1}}11%{{stroke-dashoffset:0}}"
         f"31%{{stroke-dashoffset:0;opacity:1}}33.3%,100%{{stroke-dashoffset:0;opacity:0}}}}"
-        f"@keyframes acende{{0%{{opacity:0}}3%,31%{{opacity:1}}33.3%,100%{{opacity:0}}}}"
         f"@keyframes chega{{0%,8%{{opacity:0;transform:translateX(-10px)}}12%,31%{{opacity:1;transform:none}}"
         f"33.3%,100%{{opacity:0;transform:none}}}}"
     )
@@ -210,8 +209,11 @@ def capa(celular=False):
             img.add(f'<g opacity="{opacidade}"><path class="p{i}" pathLength="1" d="{d}" stroke-width="{grossura}"/></g>')
         for j, no in enumerate(caminho):
             x, y = pos[no]
-            atraso = i * vez + 0.2 + j * 0.22
-            img.css.append(f".n{i}{j}{{opacity:{parado};animation:acende {total}s {n(atraso)}s infinite backwards}}")
+            quando = 1.5 + j * 1.9  # acende na hora em que a linha passa por ele
+            img.css.append(
+                f"@keyframes n{i}{j}{{0%,{n(quando)}%{{opacity:0}}{n(quando + 1)}%,31%{{opacity:1}}33.3%,100%{{opacity:0}}}}"
+                f".n{i}{j}{{opacity:{parado};animation:n{i}{j} {total}s {i * vez}s infinite backwards}}"
+            )
             img.add(f'<circle class="n{i}{j}" cx="{n(x)}" cy="{n(y)}" r="5" fill="{FUNDO}" stroke-width="3"/>')
         cx, cy = chegada
         seta = f"M{cx - 7} {cy - 8}L{cx} {cy + 1}L{cx + 7} {cy - 8}" if celular else f"M{cx - 8} {cy - 7}L{cx + 1} {cy}L{cx - 8} {cy + 7}"
