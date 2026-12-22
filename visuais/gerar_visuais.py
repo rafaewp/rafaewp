@@ -372,7 +372,7 @@ def modelo_aprendendo(dados, celular=False):
 def competicao(celular=False):
     posicao, participantes = 579, 9001
     if celular:
-        img, colunas, linhas, passo, ox, oy = Imagem(420, 590, "GCI World 2026"), 30, 30, 12.2, 33, 192
+        img, colunas, linhas, passo, ox, oy = Imagem(420, 616, "GCI World 2026"), 30, 30, 12.2, 33, 218
     else:
         img, colunas, linhas, passo, ox, oy = Imagem(860, 300, "GCI World 2026"), 45, 20, 10.2, 382, 42
     img.fundo(brilho=(0.45 if not celular else 0.1, 0.3))
@@ -381,12 +381,14 @@ def competicao(celular=False):
     img.texto(26, 112 if not celular else 108, "Top 6,4%", 60, 800, LIMAO)
     if celular:
         img.texto(28, 142, "579º lugar entre 9.001 participantes", 16)
-        img.texto(28, 166, "Risco de crédito, resultado provisório", 15, cor=SUAVE)
+        img.texto(28, 168, "Home Credit, adaptada do Kaggle (2018)", 15, cor=SUAVE)
+        img.texto(28, 190, "Resultado provisório", 15, cor=SUAVE)
     else:
         img.texto(28, 152, "579º lugar entre", 18)
         img.texto(28, 176, "9.001 participantes", 18)
-        img.texto(28, 220, "Competição de risco de crédito", 15, cor=SUAVE)
-        img.texto(28, 242, "Resultado provisório", 15, cor=SUAVE)
+        img.texto(28, 214, "Home Credit Default Risk,", 15, cor=SUAVE)
+        img.texto(28, 236, "adaptada do Kaggle (2018)", 15, cor=SUAVE)
+        img.texto(28, 258, "Resultado provisório", 15, cor=SUAVE)
 
     # Cada ponto são 10 pessoas. Os acesos: do 1º lugar até mim
     meu_ponto = math.ceil(posicao / 10) - 1
@@ -423,7 +425,78 @@ def competicao(celular=False):
     img.salvar("competicao-celular.svg" if celular else "competicao.svg")
 
 
-# ---------------------------------------------------------------- 4. ferramentas
+# ---------------------------------------------------------------- 4. trabalho final
+# De cada 100 clientes que iriam embora e foram contatados, quantos a ação
+# precisa manter para se pagar? (números da minha apresentação do GCI)
+ACOES = [
+    ("SMS ou e-mail", 0.2, True),
+    ("Ligação sem oferta", 11, True),
+    ("Ligação + crédito de US$ 25", 38.6, False),
+    ("Crédito automático de US$ 25", 55, False),
+    ("Desconto de US$ 150 em aparelho", None, False),
+]
+DESTAQUES = [
+    ("100 mil", ["contas analisadas,", "com 100 colunas"]),
+    ("3×", ["mais churners do que ligar", "pela idade do aparelho"]),
+    ("2%", ["da base, com maior risco,", "no piloto proposto"]),
+]
+
+
+def churn(celular=False):
+    titulo = "Quem vai sair, e vale a pena ligar?"
+    if celular:
+        img, gx, gy, gl = Imagem(420, 690, titulo), 28, 372, 300
+    else:
+        img, gx, gy, gl = Imagem(860, 412, titulo), 390, 146, 370
+    img.fundo(brilho=(0.1, 0.9))
+    img.texto(28, 44, "GCI World 2026, Final Assignment", 16, 700, FOLHA)
+    if celular:
+        img.texto(28, 80, "Quem vai sair,", 26, 800)
+        img.texto(28, 112, "e vale a pena ligar?", 26, 800)
+    else:
+        img.texto(28, 82, titulo, 27, 800)
+
+    for i, (numero, linhas) in enumerate(DESTAQUES):
+        if celular:
+            y = 164 + i * 56
+            img.texto(28, y + 4, numero, 28, 800, LIMAO)
+            for k, frase in enumerate(linhas):
+                img.texto(160, y - 9 + k * 19, frase, 14)
+        else:
+            y = 150 + i * 88
+            img.texto(28, y, numero, 34, 800, LIMAO)
+            for k, frase in enumerate(linhas):
+                img.texto(28, y + 23 + k * 19, frase, 14)
+
+    if celular:
+        img.texto(gx, gy - 38, "Parcela dos clientes em risco que", 14, 700)
+        img.texto(gx, gy - 19, "cada ação precisa manter para se pagar", 14, 700)
+    else:
+        img.texto(gx, gy - 14, "Parcela dos clientes em risco que", 15, 700)
+        img.texto(gx, gy + 6, "cada ação precisa manter para se pagar", 15, 700)
+        gy += 16
+    img.css.append(
+        "@keyframes cresce{0%{transform:scaleX(0)}14%,92%{transform:scaleX(1);opacity:1}"
+        "99%{transform:scaleX(1);opacity:0}100%{transform:scaleX(0);opacity:0}}"
+    )
+    passo = 54 if celular else 42
+    for i, (nome, valor, no_piloto) in enumerate(ACOES):
+        y = gy + 22 + i * passo
+        img.texto(gx, y, nome, 14, cor=BRANCO if no_piloto else SUAVE)
+        largura = gl * (valor or 0) / 60
+        if valor is None:
+            img.texto(gx, y + 19, "não se paga", 14, 700, SUAVE)
+            continue
+        img.css.append(f".b{i}{{transform-origin:{gx}px 0;animation:cresce 9s {n(i * 0.25)}s infinite backwards}}")
+        img.add(f'<rect class="b{i}" x="{gx}" y="{y + 8}" width="{n(max(largura, 3))}" height="12" rx="{3 if largura > 6 else 1}" fill="{LIMAO if no_piloto else GALHO}"/>')
+        img.texto(gx + max(largura, 3) + 9, y + 19, f"{valor}%".replace(".", ","), 14, 700, LIMAO if no_piloto else SUAVE)
+    y = gy + 22 + len(ACOES) * passo
+    img.add(f'<rect x="{gx}" y="{y - 10}" width="12" height="12" rx="3" fill="{LIMAO}"/>')
+    img.texto(gx + 20, y + 1, "ações que entram no piloto", 14)
+    img.salvar("churn-celular.svg" if celular else "churn.svg")
+
+
+# ---------------------------------------------------------------- 5. ferramentas
 ETAPAS = [
     ("Dados", ["SQL", "Pandas", "NumPy"]),
     ("Exploração", ["Matplotlib", "Seaborn", "Jupyter"]),
@@ -472,14 +545,14 @@ def ferramentas(celular=False):
     img.salvar("ferramentas-celular.svg" if celular else "ferramentas.svg")
 
 
-# ---------------------------------------------------------------- 5. projetos
+# ---------------------------------------------------------------- 6. projetos
 def cartao(arquivo, titulo, linhas, desenho):
     img = Imagem(416, 168, titulo)
     img.fundo(brilho=(0.85, 0.5))
     img.altura = 176  # sobra transparente embaixo, para os cartões não grudarem
     img.texto(22, 46, titulo, 19, 800)
     for i, frase in enumerate(linhas):
-        img.texto(22, 76 + i * 21, frase, 14, cor=SUAVE)
+        img.texto(22, 74 + i * 20, frase, 13.5, cor=SUAVE)
     desenho(img)
     img.salvar(arquivo)
 
@@ -498,15 +571,29 @@ def desenho_cobra(img):
 def desenho_calculadora(img):
     img.add('<rect x="282" y="20" width="106" height="130" rx="10" fill="#0a1811"/>')
     img.add(f'<rect x="291" y="29" width="88" height="28" rx="5" fill="{VERDE_ESCURO}"/>')
-    cena = [("7", (0, 0)), ("7×", (3, 1)), ("7×6", (2, 1)), ("42", (3, 3))]
     for lin in range(4):
         for col in range(4):
             cor = GALHO if col == 3 else LINHA
             img.add(f'<rect x="{291 + col * 23}" y="{65 + lin * 20}" width="19" height="16" rx="4" fill="{cor}"/>')
-    for i, (visor, (col, lin)) in enumerate(cena):
-        img.janela(f"k{i}", i * 1.0, i + 1 if i < 3 else 5, 5, parado=i == 3)
-        img.add(f'<rect class="k{i}" x="{291 + col * 23}" y="{65 + lin * 20}" width="19" height="16" rx="4" fill="{LIMAO}"/>')
-        img.texto(373, 49, visor, 18, 800, LIMAO if i == 3 else BRANCO, "fim", f'class="k{i}"')
+    # 6, 7... quem sabe, sabe
+    cena = [("6", "6", (2, 1), 0, 0.8), ("6×", "×", (3, 1), 0.8, 1.5), ("6×7", "7", (0, 0), 1.5, 4.7), ("42", "=", (3, 3), 4.7, 6)]
+    img.css.append(
+        "@keyframes seis{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}"
+        ".seis{animation:seis .8s ease-in-out infinite}.sete{animation:seis .8s -.4s ease-in-out infinite}"
+    )
+    for i, (visor, tecla, (col, lin), inicio, fim) in enumerate(cena):
+        img.janela(f"k{i}", inicio, fim, 6, parado=i == 2)
+        x, y = 291 + col * 23, 65 + lin * 20
+        img.add(f'<rect class="k{i}" x="{x}" y="{y}" width="19" height="16" rx="4" fill="{LIMAO}"/>')
+        img.texto(x + 9.5, y + 12, tecla, 11, 800, FUNDO, "meio", f'class="k{i}"')
+        if visor == "6×7":
+            img.add('<g class="k2">')
+            img.texto(351, 49, "6", 18, 800, LIMAO, "fim", 'class="seis"')
+            img.texto(362, 49, "×", 18, 800, BRANCO, "fim")
+            img.texto(373, 49, "7", 18, 800, LIMAO, "fim", 'class="sete"')
+            img.add("</g>")
+        else:
+            img.texto(373, 49, visor, 18, 800, BRANCO, "fim", f'class="k{i}"')
 
 
 def desenho_pastas(img):
@@ -586,11 +673,12 @@ if __name__ == "__main__":
         capa(celular)
         modelo_aprendendo(dados, celular)
         competicao(celular)
+        churn(celular)
         ferramentas(celular)
-    cartao("projeto-snake.svg", "Snake Game", ["O clássico jogo da", "cobrinha, feito", "com tkinter"], desenho_cobra)
-    cartao("projeto-calculadora.svg", "Calculadora", ["Interface gráfica,", "teclado e contas", "sem usar eval"], desenho_calculadora)
-    cartao("projeto-organizador.svg", "Organizador", ["Arruma pastas", "bagunçadas por", "tipo de arquivo"], desenho_pastas)
-    cartao("projeto-senhas.svg", "Gerador de Senhas", ["Senhas fortes", "direto no terminal"], desenho_senha)
-    cartao("projeto-forca.svg", "Jogo da Forca", ["Temas e palavras", "em português"], desenho_forca)
-    cartao("projeto-visuais.svg", "Este README", ["O código que treina", "o modelo e desenha", "esta página"], desenho_codigo)
+    cartao("projeto-snake.svg", "Snake Game", ["A cobra é uma lista de", "posições: anda ganhando", "uma cabeça e perdendo a", "ponta do rabo"], desenho_cobra)
+    cartao("projeto-calculadora.svg", "Calculadora", ["Interface com tkinter,", "atalhos de teclado e", "contas feitas passo a", "passo, sem usar eval"], desenho_calculadora)
+    cartao("projeto-organizador.svg", "Organizador", ["Separa a pasta Downloads", "por tipo de arquivo e", "mostra o plano antes de", "mover qualquer coisa"], desenho_pastas)
+    cartao("projeto-senhas.svg", "Gerador de Senhas", ["Usa o módulo secrets,", "feito para segurança, e", "calcula a força de cada", "senha em bits"], desenho_senha)
+    cartao("projeto-forca.svg", "Jogo da Forca", ["Joga no terminal, sorteia", "temas em português e", "entende letras com e", "sem acento"], desenho_forca)
+    cartao("projeto-visuais.svg", "Este README", ["O script que treina o", "modelo lá de cima e", "desenha cada animação", "desta página"], desenho_codigo)
     botao()
