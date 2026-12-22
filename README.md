@@ -25,12 +25,12 @@ O GCI World é o programa de Ciência de Dados e IA do Matsuo-Iwasawa Lab, da Un
 
 ## Projetos
 
-<a href="https://github.com/rafaewp/snake-game-python"><img src="visuais/projeto-snake.svg" width="410" alt="Snake Game: o clássico jogo da cobrinha, feito com tkinter"></a>
-<a href="https://github.com/rafaewp/calculadora-python"><img src="visuais/projeto-calculadora.svg" width="410" alt="Calculadora: interface gráfica e teclado"></a>
-<a href="https://github.com/rafaewp/organizador-de-arquivos-python"><img src="visuais/projeto-organizador.svg" width="410" alt="Organizador: arruma pastas bagunçadas por tipo de arquivo"></a>
-<a href="https://github.com/rafaewp/gerador-de-senhas-python"><img src="visuais/projeto-senhas.svg" width="410" alt="Gerador de Senhas: senhas fortes direto no terminal"></a>
-<a href="https://github.com/rafaewp/jogo-da-forca-python"><img src="visuais/projeto-forca.svg" width="410" alt="Jogo da Forca: temas e palavras em português"></a>
-<a href="https://github.com/rafaewp/rafaewp/tree/main/visuais"><img src="visuais/projeto-visuais.svg" width="410" alt="Este README: o código que treina o modelo e desenha esta página"></a>
+<a href="https://github.com/rafaewp/snake-game-python"><img src="visuais/projeto-snake.svg" width="420" alt="Snake Game: o clássico jogo da cobrinha, feito com tkinter"></a>
+<a href="https://github.com/rafaewp/calculadora-python"><img src="visuais/projeto-calculadora.svg" width="420" alt="Calculadora: interface gráfica e teclado"></a>
+<a href="https://github.com/rafaewp/organizador-de-arquivos-python"><img src="visuais/projeto-organizador.svg" width="420" alt="Organizador: arruma pastas bagunçadas por tipo de arquivo"></a>
+<a href="https://github.com/rafaewp/gerador-de-senhas-python"><img src="visuais/projeto-senhas.svg" width="420" alt="Gerador de Senhas: senhas fortes direto no terminal"></a>
+<a href="https://github.com/rafaewp/jogo-da-forca-python"><img src="visuais/projeto-forca.svg" width="420" alt="Jogo da Forca: temas e palavras em português"></a>
+<a href="https://github.com/rafaewp/rafaewp/tree/main/visuais"><img src="visuais/projeto-visuais.svg" width="420" alt="Este README: o código que treina o modelo e desenha esta página"></a>
 
 Também guardo aqui meus exercícios da faculdade: [PROG1](https://github.com/rafaewp/PROG1), em Python, e [PROG2](https://github.com/rafaewp/PROG2), em C.
 
